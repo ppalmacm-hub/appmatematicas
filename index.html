@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Mágico de Pruebas de Matemáticas 🦄</title>
+    
+    <!-- Google Fonts for friendly visual aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playpen+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet link -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Canvas Confetti Library for celebrating correct answers -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ============================================== -->
+        <!-- 1. VISTA: DASHBOARD                            -->
+        <!-- ============================================== -->
+        <div id="view-dashboard" class="view active">
+            <div class="dashboard-header">
+                <h1>¡Fichas de Matemáticas! 🦄✨</h1>
+                <p>Prácticas divertidas para aprender jugando</p>
+            </div>
+            
+            <div class="dashboard-content">
+                <!-- Estadísticas Divertidas -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="icon">📝</div>
+                        <div class="value" id="stat-completed">0</div>
+                        <div class="label">Pruebas Resueltas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">🏆</div>
+                        <div class="value" id="stat-perfect">0</div>
+                        <div class="label">Puntajes Perfectos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">👑</div>
+                        <div class="value" id="stat-stars">0</div>
+                        <div class="label">Estrellas Ganadas</div>
+                    </div>
+                </div>
+                
+                <!-- Cabecera de listado -->
+                <div class="section-header">
+                    <h2>Tus Fichas Guardadas</h2>
+                    <button class="btn-pink go-creator">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Crear Ficha Mágica 🪄
+                    </button>
+                </div>
+                
+                <!-- Lista de Fichas -->
+                <div class="exams-list" id="exams-list-container">
+                    <!-- Se carga mediante JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. VISTA: CREADOR DE EXÁMENES                  -->
+        <!-- ============================================== -->
+        <div id="view-creator" class="view">
+            <div class="creator-header">
+                <h1>¡Creador de Fichas Mágicas! 🪄💖</h1>
+                <p>Configura las actividades a tu gusto</p>
+            </div>
+            
+            <div class="creator-content">
+                <div class="creator-form">
+                    <!-- Ficha Metadata -->
+                    <div class="config-card">
+                        <div class="config-card-title">📖 Información de la Ficha</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="creator-title">Título de la Prueba:</label>
+                                <input type="text" id="creator-title" class="form-control" placeholder="Ej. Aventura de Sumas y Restas">
+                            </div>
+                            <div class="form-group">
+                                <label for="creator-date">Fecha:</label>
+                                <input type="text" id="creator-date" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configurar Sumas -->
+                    <div class="config-card">
+                        <div class="config-card-title">➕ Configurar Sumas</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="sums-count">¿Cuántas sumas querés generar?</label>
+                                <select id="sums-count" class="form-control">
+                                    <option value="0">Ninguna</option>
+                                    <option value="3" selected>3 sumas</option>
+                                    <option value="6">6 sumas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sums-digits">Cantidad de dígitos (dificultad):</label>
+                                <select id="sums-digits" class="form-control">
+                                    <option value="1">1 dígito (Ej. 5 + 3)</option>
+                                    <option value="2" selected>2 dígitos (Ej. 35 + 24)</option>
+                                    <option value="3">3 dígitos (Ej. 148 + 73)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="switch-group">
+                            <input type="checkbox" id="sums-carry" checked style="width:20px; height:20px; cursor:pointer;">
+                            <label for="sums-carry">Permitir "llevadas" (sumas con reserva)</label>
+                        </div>
+                    </div>
+
+                    <!-- Configurar Restas -->
+                    <div class="config-card">
+                        <div class="config-card-title">➖ Configurar Restas</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="subs-count">¿Cuántas restas querés generar?</label>
+                                <select id="subs-count" class="form-control">
+                                    <option value="0">Ninguna</option>
+                                    <option value="3" selected>3 restas</option>
+                                    <option value="6">6 restas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subs-digits">Cantidad de dígitos (dificultad):</label>
+                                <select id="subs-digits" class="form-control">
+                                    <option value="1">1 dígito (Ej. 8 - 4)</option>
+                                    <option value="2" selected>2 dígitos (Ej. 89 - 45)</option>
+                                    <option value="3">3 dígitos (Ej. 432 - 126)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="switch-group">
+                            <input type="checkbox" id="subs-borrow" checked style="width:20px; height:20px; cursor:pointer;">
+                            <label for="subs-borrow">Permitir "pedir prestado" (restas con dificultad)</label>
+                        </div>
+                    </div>
+
+                    <!-- Configurar Tablas Rápidas -->
+                    <div class="config-card">
+                        <div class="config-card-title">✖️ Tablas de Multiplicar en Línea</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="inline-mult-count">¿Cuántas multiplicaciones rápidas?</label>
+                                <select id="inline-mult-count" class="form-control">
+                                    <option value="0">Ninguna</option>
+                                    <option value="6" selected>6 operaciones</option>
+                                    <option value="9">9 operaciones</option>
+                                    <option value="12">12 operaciones</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Selecciona las tablas que querés practicar:</label>
+                                <div class="check-grid">
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-2" class="mult-table-checkbox" value="2" checked>
+                                        <label for="t-2">2</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-3" class="mult-table-checkbox" value="3" checked>
+                                        <label for="t-3">3</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-4" class="mult-table-checkbox" value="4" checked>
+                                        <label for="t-4">4</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-5" class="mult-table-checkbox" value="5" checked>
+                                        <label for="t-5">5</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-6" class="mult-table-checkbox" value="6">
+                                        <label for="t-6">6</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-7" class="mult-table-checkbox" value="7">
+                                        <label for="t-7">7</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-8" class="mult-table-checkbox" value="8">
+                                        <label for="t-8">8</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-9" class="mult-table-checkbox" value="9">
+                                        <label for="t-9">9</label>
+                                    </div>
+                                    <div class="check-item">
+                                        <input type="checkbox" id="t-10" class="mult-table-checkbox" value="10">
+                                        <label for="t-10">10</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configurar Multiplicaciones Grandes -->
+                    <div class="config-card">
+                        <div class="config-card-title">🚀 Multiplicaciones más Grandes</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="large-mult-count">¿Cuántas multiplicaciones verticales?</label>
+                                <select id="large-mult-count" class="form-control">
+                                    <option value="0">Ninguna</option>
+                                    <option value="2" selected>2 operaciones</option>
+                                    <option value="4">4 operaciones</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="large-mult-digits">Dígitos del número de arriba:</label>
+                                <select id="large-mult-digits" class="form-control">
+                                    <option value="2" selected>2 dígitos (Ej. 42 × 3)</option>
+                                    <option value="3">3 dígitos (Ej. 135 × 2)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configurar Problemas -->
+                    <div class="config-card">
+                        <div class="config-card-title">🧠 Problemas Prácticos con Historias</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="problems-count">¿Cuántos problemas querés incluir?</label>
+                                <select id="problems-count" class="form-control">
+                                    <option value="0">Ninguno</option>
+                                    <option value="1">1 problema</option>
+                                    <option value="2" selected>2 problemas</option>
+                                    <option value="3">3 problemas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <span style="font-size:0.9rem; color:var(--text-muted); font-weight:600;">
+                                    💡 Se elegirán problemas aleatorios y divertidos sobre gatitos, dulces, stickers, pulseras y unicornios apropiados para 8 años.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desafío Opcional -->
+                    <div class="config-card">
+                        <div class="config-card-title">🌟 Actividad Sorpresa</div>
+                        <div class="switch-group">
+                            <input type="checkbox" id="challenge-enable" checked style="width:20px; height:20px; cursor:pointer;">
+                            <label for="challenge-enable">Generar un "Desafío Extra" al final (Operación combinada)</label>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div style="display:flex; gap:15px; justify-content:center; margin-top:10px;">
+                        <button class="btn-green" style="font-size:1.2rem; padding:15px 35px;" onclick="generateNewExam()">
+                            ¡Generar Ficha Mágica! 🚀🦄
+                        </button>
+                        <button class="btn-secondary go-dashboard" style="font-size:1.2rem; padding:15px 30px;">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 3. VISTA: PLAY / PRINT (EXAMEN INTERACTIVO)    -->
+        <!-- ============================================== -->
+        <div id="view-play" class="view">
+            <!-- Barra de control interactiva (se oculta al imprimir) -->
+            <div class="play-header">
+                <button class="btn-secondary go-dashboard">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    Volver a Fichas
+                </button>
+                
+                <div class="play-header-title" id="play-title-display">Prueba de Matemáticas</div>
+                
+                <div class="play-header-score" id="play-score">
+                    🎯 ¡Lograste: <span id="play-score-text">0 / 0</span>!
+                </div>
+                
+                <div style="display:flex; gap:10px;">
+                    <button class="btn-blue" onclick="printActiveExam()">
+                        🖨️ Imprimir Ficha
+                    </button>
+                    <button class="btn-green" onclick="verifyPlayAnswers()">
+                        ✔️ Corregir
+                    </button>
+                    <button class="btn-outline" onclick="resetPlayExam()">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Hoja de papel (se imprime y se visualiza) -->
+            <div class="exam-paper">
+                <!-- Sincronización del Nombre y Fecha del alumno -->
+                <div class="info-box">
+                    <div class="info-field">
+                        <label for="studentName">Nombre:</label>
+                        <input type="text" id="studentName" placeholder="Escribe tu nombre aquí..." autocomplete="off">
+                    </div>
+                    <div class="info-field" style="max-width: 250px;">
+                        <label for="examDate">Fecha:</label>
+                        <input type="text" id="examDate" placeholder="dd/mm/aaaa" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Contenedor dinámico de los ejercicios -->
+                <div id="active-exam-paper">
+                    <!-- Se carga mediante JavaScript en app.js -->
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Scripts de carga -->
+    <script src="problems.js"></script>
+    <script src="generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
